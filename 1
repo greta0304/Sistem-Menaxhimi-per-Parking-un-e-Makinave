@@ -1,0 +1,408 @@
+DB
+ 
+
+Krijimi I tabelave dhe mbushja  me te dhena. 
+
+ 
+
+CREATE TABLE Grupe_Klientesh ( 
+
+    Grup_ID NUMBER PRIMARY KEY, 
+
+    Pershkrimi VARCHAR2(100), 
+
+    Zbritje NUMBER(5,2)--Perqindja e zbritjes 
+
+); 
+
+INSERT INTO Grupe_Klientesh VALUES (1, 'Standard', 0); 
+
+INSERT INTO Grupe_Klientesh VALUES (2, 'Premium', 15); 
+
+INSERT INTO Grupe_Klientesh VALUES (3, 'Premium', 30); 
+
+ 
+
+CREATE TABLE Klientet ( 
+
+    Klient_ID NUMBER PRIMARY KEY, 
+
+    Emri VARCHAR2(50), 
+
+    Mbiemri VARCHAR2(50), 
+
+    Nr_Kontakti VARCHAR2(15), 
+
+    Email VARCHAR2(100), 
+
+    Adresa VARCHAR2(200), 
+
+    Karte_Anetaresie VARCHAR2(50), 
+
+    Grup_ID NUMBER, 
+
+    FOREIGN KEY (Grup_ID) REFERENCES Grupe_Klientesh(Grup_ID) 
+
+); 
+
+INSERT INTO Klientet VALUES (1, 'Akira', 'Gjoka', '0675443871', 'akiragjoka@gmail.com', '5 Maji', 'KA3322', 1); 
+
+INSERT INTO Klientet VALUES (2, 'Arkimed', 'Berisha', '0681288731', 'arkimedb@gmail.com', 'Don Bosko', 'KA0034', 2); 
+
+INSERT INTO Klientet VALUES (3, 'Klejdi', 'Lushaj', '0694367544', 'klejdd@gmail.com', 'Komuna e Parisit', 'KA1175', 3); 
+
+ 
+
+CREATE TABLE Pika_Parkimi ( 
+
+    Pika_ID NUMBER PRIMARY KEY, 
+
+    Vendodhje VARCHAR2(200) 
+
+); 
+
+INSERT INTO Pika_Parkimi VALUES (1, '21 Djetori'); 
+
+INSERT INTO Pika_Parkimi VALUES (2, 'Ali Demi'); 
+
+INSERT INTO Pika_Parkimi VALUES (3, 'Bllok'); 
+
+ 
+
+CREATE TABLE Mjete ( 
+
+    Mjet_ID NUMBER PRIMARY KEY, 
+
+    Targa VARCHAR2(20) UNIQUE, 
+
+    Klient_ID NUMBER, 
+
+    FOREIGN KEY (Klient_ID) REFERENCES Klientet(Klient_ID) 
+
+); 
+
+INSERT INTO Mjete VALUES (1, 'AB193NJ', 1); 
+
+INSERT INTO Mjete VALUES (2, 'VF956MB', 2); 
+
+INSERT INTO Mjete VALUES (3, 'RT902UJ', 3); 
+
+ 
+
+CREATE TABLE Karta_Anetaresie ( 
+
+    Karte_ID NUMBER PRIMARY KEY, 
+
+    Klient_ID NUMBER, 
+
+    Data_Fillimi TO_DATE, 
+
+    Data_Mbarimi TO_DATE, 
+
+    Statusi VARCHAR2(20),  
+
+    FOREIGN KEY (Klient_ID) REFERENCES Klientet(Klient_ID) 
+
+); 
+
+ 
+
+ 
+
+INSERT INTO Karta_Anetaresie VALUES (1, 1, TO_DATE('2025-02-11', 'YYYY-MM-DD'), TO_DATE('2025-08-11', 'YYYY-MM-DD'), 'AKTIVE'); 
+
+INSERT INTO Karta_Anetaresie VALUES (2, 2, TO_DATE('2025-07-01', 'YYYY-MM-DD'), TO_DATE('2026-01-01', 'YYYY-MM-DD'), 'JOAKTIVE'); 
+
+INSERT INTO Karta_Anetaresie VALUES (3, 3, TO_DATE('2025-03-27', 'YYYY-MM-DD'), TO_DATE('2025-09-27', 'YYYY-MM-DD'), 'AKTIVE'); 
+
+ 
+
+CREATE TABLE Cmime_Parkimi ( 
+
+    Cmim_ID NUMBER PRIMARY KEY, 
+
+    Pika_ID NUMBER , 
+
+    Fasha_Orari VARCHAR2(50), 
+
+    Cmimi NUMBER(10,2), 
+
+    FOREIGN KEY (Pika_ID) REFERENCES Pika_Parkimi(Pika_ID) 
+
+); 
+
+INSERT INTO Cmime_Parkimi VALUES (1, 1, '08:00-20:00', 1.5); 
+
+INSERT INTO Cmime_Parkimi VALUES (2, 2, '20:00-08:00', 0.8); 
+
+INSERT INTO Cmime_Parkimi VALUES (3, 3, '08:00-20:00', 2); 
+
+ 
+
+CREATE TABLE Abonimet ( 
+
+    Abonim_ID NUMBER PRIMARY KEY, 
+
+    Klient_ID NUMBER, 
+
+    Pika_ID NUMBER, 
+
+    Lloj_Abonimi VARCHAR2(50), 
+
+    Cmimi NUMBER(10, 2), 
+
+    Data_Fillimi DATE, 
+
+    Data_Mbarimi DATE, 
+
+    FOREIGN KEY (Klient_ID) REFERENCES  Klientet(Klient_ID), 
+
+    FOREIGN KEY (Pika_ID) REFERENCES Pika_Parkimi(Pika_ID) 
+
+    ); 
+
+INSERT INTO Abonimet VALUES (1, 1, 1, 'Mujor', 30, TO_DATE('2025-01-01', 'YYYY-MM-DD'), TO_DATE('2025-01-31', 'YYYY-MM-DD')); 
+
+INSERT INTO Abonimet VALUES (2, 2, 2, 'Me Numër Herësh', 15.5, TO_DATE('2025-01-01', 'YYYY-MM-DD'), TO_DATE('2025-02-01', 'YYYY-MM-DD')); 
+
+INSERT INTO Abonimet VALUES (3, 3, 3, 'Mujor', 4000.00, TO_DATE('2025-02-01', 'YYYY-MM-DD'), TO_DATE('2025-02-28', 'YYYY-MM-DD')); 
+
+ 
+
+CREATE TABLE Aktivitet_Parkimi ( 
+
+    Aktivitet_ID NUMBER PRIMARY KEY, 
+
+    Targa VARCHAR2(20), 
+
+    Pika_ID NUMBER, 
+
+    Klient_ID NUMBER, 
+
+    Punonjes_ID NUMBER, 
+
+    Ora_Hyrjes DATE, 
+
+    Ora_Daljes DATE, 
+
+    FOREIGN KEY(Targa) REFERENCES Mjete(Targa), 
+
+    FOREIGN KEY (Pika_ID) REFERENCES Pika_Parkimi(Pika_ID), 
+
+    FOREIGN KEY (Klient_ID) REFERENCES Klientet(Klient_ID), 
+
+    FOREIGN KEY (Punonjes_ID) REFERENCES Punonjesit(Punonjes_ID) 
+
+); 
+
+INSERT INTO Aktivitet_Parkimi VALUES (1, 'AB193NJ', 1, 1, 1,  TO_DATE('2025-01-15 08:00:00', 'YYYY-MM-DD HH24:MI:SS'), TO_DATE('2025-01-15 10:00:00', 'YYYY-MM-DD HH24:MI:SS')); 
+
+INSERT INTO Aktivitet_Parkimi VALUES (2, 'VF956MB', 2, 2, 2,  TO_DATE('2025-01-15 12:30:00', 'YYYY-MM-DD HH24:MI:SS'), TO_DATE('2025-01-15 14:30:00', 'YYYY-MM-DD HH24:MI:SS')); 
+
+INSERT INTO Aktivitet_Parkimi VALUES (3, 'RT902UJ', 3, 3, 3,  TO_DATE('2025-01-15 18:00:00', 'YYYY-MM-DD HH24:MI:SS'), TO_DATE('2025-01-15 20:00:00', 'YYYY-MM-DD HH24:MI:SS')); 
+
+INSERT INTO Aktivitet_Parkimi VALUES (4, 'AB193NJ', 3, 1, 2,  SYSDATE, NULL); 
+
+CREATE TABLE Punonjesit ( 
+
+    Punonjes_ID NUMBER PRIMARY KEY, 
+
+    Emri VARCHAR2(50), 
+
+    Mbiemri VARCHAR2(50), 
+
+    Nr_Kontakti VARCHAR2(15), 
+
+    Pika_ID NUMBER, 
+
+    FOREIGN KEY (Pika_ID) REFERENCES Pika_Parkimi(Pika_ID) 
+
+); 
+
+INSERT INTO Punonjesit VALUES (1,'Amber', 'Hoxha','0675521347', 1); 
+
+INSERT INTO Punonjesit VALUES (2, 'Seldi', 'Kola', '0684333129', 2); 
+
+INSERT INTO Punonjesit VALUES (3, 'Doni', 'Sula', '0691186501', 3); 
+
+ 
+
+CREATE TABLE Mbyllje_Ditore ( 
+
+    Mbyllje_ID NUMBER PRIMARY KEY, 
+
+    Pika_ID NUMBER,  
+
+    Punonjes_ID NUMBER, 
+
+    Data DATE, 
+
+    Gjendja_Arkes NUMBER(10,2), 
+
+    FOREIGN KEY (Pika_ID) REFERENCES Pika_Parkimi(Pika_ID), 
+
+    FOREIGN KEY (Punonjes_ID) REFERENCES Punonjesit(Punonjes_ID) 
+
+); 
+
+INSERT INTO Mbyllje_Ditore VALUES (1, 1, 1, TO_DATE('2025-01-10', 'YYYY-MM-DD'), 10000.00); 
+
+INSERT INTO Mbyllje_Ditore VALUES (2, 2, 2, TO_DATE('2025-01-15', 'YYYY-MM-DD'), 8000.00); 
+
+INSERT INTO Mbyllje_Ditore VALUES (3, 3, 3, TO_DATE('2025-01-12', 'YYYY-MM-DD'), 12000.00); 
+
+ 
+
+CREATE TABLE Fatura ( 
+
+    Fatura_ID NUMBER PRIMARY KEY, 
+
+    Data DATE, 
+
+    Klient_ID NUMBER, 
+
+    Vlera NUMBER(10, 2), 
+
+    Statusi VARCHAR2(20), 
+
+    Aktivitet_ID NUMBER, 
+
+    Mjet_ID NUMBER, 
+
+    FOREIGN KEY(Mjet_ID) REFERENCES Mjetet(Mjet_ID), 
+
+    FOREIGN KEY(Aktivitet_ID) REFERENCES Aktivitet_Parikimi(Aktivitet_ID),  
+
+    FOREIGN KEY (Klient_ID) REFERENCES Klientet(Klient_ID) 
+
+); 
+
+CREATE SEQUENCE Fatura_SEQ START WITH 1 INCREMENT BY 1; 
+
+INSERT INTO Fatura (Fatura_ID, Data, Klient_ID, Vlera, Statusi)  
+
+VALUES (Fatura_SEQ.NEXTVAL, TO_DATE('2025-01-20', 'YYYY-MM-DD'), 1, 50.00, 'Paguar', 1, 1); 
+
+ 
+
+INSERT INTO Fatura (Fatura_ID, Data, Klient_ID, Vlera, Statusi)  
+
+VALUES (Fatura_SEQ.NEXTVAL, TO_DATE('2025-01-21', 'YYYY-MM-DD'), 2, 35.50, 'Paguar', 2, 2); 
+
+ 
+
+INSERT INTO Fatura (Fatura_ID, Data, Klient_ID, Vlera, Statusi)  
+
+VALUES (Fatura_SEQ.NEXTVAL, TO_DATE('2025-01-22', 'YYYY-MM-DD'), 3, 75.25, 'Paguar', 3, 3); 
+
+ 
+
+ 
+
+Krijimi I procedures per anullimin e shitjes. 
+
+ 
+
+CREATE OR REPLACE PROCEDURE ANULO_SHITJE (p_Fatura_ID IN NUMBER) IS 
+
+    v_Data DATE; 
+
+    v_Klient_ID NUMBER; 
+
+    v_Vlera NUMBER(10, 2); 
+
+    v_Statusi VARCHAR2(20); 
+
+BEGIN 
+
+   
+
+    SELECT Data, Klient_ID, Vlera, Statusi 
+
+    INTO v_Data, v_Klient_ID, v_Vlera, v_Statusi 
+
+    FROM Fatura 
+
+    WHERE Fatura_ID = p_Fatura_ID; 
+
+ 
+
+    IF v_Statusi = 'Paguar' THEN 
+
+        INSERT INTO Fatura (Fatura_ID, Data, Klient_ID, Vlera, Statusi) 
+
+        VALUES (Fatura_SEQ.NEXTVAL, v_Data, v_Klient_ID, -v_Vlera, 'Anuluar'); 
+
+ 
+
+         
+
+        DBMS_OUTPUT.PUT_LINE('Fatura e shitjes u anulua me sukses! Vlera: ' || -v_Vlera); 
+
+    ELSE 
+
+        DBMS_OUTPUT.PUT_LINE('Fatura nuk mund të anulohet, pasi nuk është paguar.'); 
+
+    END IF; 
+
+ 
+
+    COMMIT; 
+
+END; 
+
+ 
+
+EXEC ANULO_SHITJE(1);   
+
+ 
+
+ 
+
+Trigger-I per te kontrolluar mjetin para shitjes. 
+
+ 
+
+CREATE OR REPLACE TRIGGER NDALO_SHITJEN 
+
+BEFORE INSERT ON Fatura 
+
+FOR EACH ROW 
+
+DECLARE 
+
+    v_parking_aktiv NUMBER; 
+
+    v_targa VARCHAR2(20); 
+
+BEGIN 
+
+     SELECT M.Targa 
+
+    INTO v_targa 
+
+    FROM Mjete M 
+
+    WHERE M.Mjet_ID = :NEW.Mjet_ID;  
+
+ 
+
+ SELECT COUNT(*) INTO v_parking_aktiv 
+
+    FROM Aktivitet_Parkimi 
+
+    WHERE Targa = v_targa AND Ora_Daljes IS NULL; 
+
+     
+
+      IF v_parking_aktiv > 0 THEN 
+
+        RAISE_APPLICATION_ERROR(-20001, 'Mjeti është i parkuar, shitja nuk lejohet.'); 
+
+    END IF; 
+
+END; 
+
+ 
+
+INSERT INTO Fatura VALUES(4, SYSDATE,4, 100, 'PAGUAR', 1, 1);
